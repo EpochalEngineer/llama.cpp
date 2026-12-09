@@ -95,8 +95,8 @@ jobs:
           fi
 
   macos-cpu:
+    if: false
     needs: [check-release, ui-build]
-    if: ${{ needs.check-release.outputs.should_release == 'true' }}
     strategy:
       matrix:
         include:
@@ -169,8 +169,8 @@ jobs:
           key: release-${{ matrix.os }}-${{ matrix.arch }}
 
   ubuntu-cpu:
+    if: false
     needs: [check-release, ui-build]
-    if: ${{ needs.check-release.outputs.should_release == 'true' }}
     strategy:
       matrix:
         include:
@@ -250,8 +250,8 @@ jobs:
           key: release-${{ matrix.os }}-cpu
 
   ubuntu-vulkan:
+    if: false
     needs: [check-release, ui-build]
-    if: ${{ needs.check-release.outputs.should_release == 'true' }}
 
     strategy:
       matrix:
@@ -328,9 +328,9 @@ jobs:
           key: release-${{ matrix.os }}-vulkan
 
   ubuntu-cuda:
+    if: false
     name: ubuntu-cuda (${{ matrix.label }}, ${{ matrix.build }})
     needs: [check-release, ui-build]
-    if: ${{ needs.check-release.outputs.should_release == 'true' }}
 
     strategy:
       matrix:
@@ -460,8 +460,8 @@ jobs:
           key: release-ubuntu-${{ matrix.os }}-cuda-${{ matrix.label }}-${{ matrix.build }}
 
   android-arm64:
+    if: false
     needs: [check-release, ui-build]
-    if: ${{ needs.check-release.outputs.should_release == 'true' }}
 
     runs-on: ubuntu-24.04
 
@@ -545,8 +545,8 @@ jobs:
           archive: false
 
   android-arm64-snapdragon:
+    if: false
     needs: [check-release, ui-build]
-    if: ${{ needs.check-release.outputs.should_release == 'true' }}
 
     runs-on: ubuntu-24.04
     container: 'ghcr.io/snapdragon-toolchain/arm64-android:v0.8'
@@ -598,8 +598,8 @@ jobs:
           archive: false
 
   linux-arm64-snapdragon:
+    if: false
     needs: [check-release, ui-build]
-    if: ${{ needs.check-release.outputs.should_release == 'true' }}
 
     runs-on: ubuntu-24.04
     container: 'ghcr.io/snapdragon-toolchain/arm64-linux:v0.8'
@@ -651,8 +651,8 @@ jobs:
           archive: false
 
   ubuntu-24-openvino:
+    if: false
     needs: [check-release, ui-build]
-    if: ${{ needs.check-release.outputs.should_release == 'true' }}
 
     runs-on: ubuntu-24.04
 
@@ -761,8 +761,8 @@ jobs:
   # note: builds only the ggml-openvino backend - llama-server and the CPU backend are injected from the
   #       windows-cpu zip during the release "Merge artifacts" step
   windows-openvino:
+    if: false
     needs: [check-release]
-    if: ${{ needs.check-release.outputs.should_release == 'true' }}
 
     runs-on: windows-2022
 
@@ -946,8 +946,8 @@ jobs:
   # note: builds only the ggml-hip backend - llama-server is injected from the
   #       windows-cpu zip during the release "Merge artifacts" step
   windows-rocm:
+    if: false
     needs: [check-release]
-    if: ${{ needs.check-release.outputs.should_release == 'true' }}
 
     runs-on: windows-2022
 
@@ -1108,8 +1108,8 @@ jobs:
   # note: builds only the backend library - llama-server (with the embedded UI)
   #       is injected from the windows-cpu zip during the release "Merge artifacts" step
   windows:
+    if: false
     needs: [check-release]
-    if: ${{ needs.check-release.outputs.should_release == 'true' }}
 
     runs-on: windows-2025
 
@@ -1222,12 +1222,12 @@ jobs:
           - cuda: '12.4'
             arch: x64
             defines: '-DGGML_CUDA_CCCL_VERSION=v3.4.3'
-          - cuda: '13.5'
-            arch: x64
-            defines: ''
-          - cuda: '13.5'
-            arch: arm64
-            defines: '-DCMAKE_TOOLCHAIN_FILE=cmake/arm64-windows-msvc-cuda.cmake'
+          # - cuda: '13.5'
+          #   arch: x64
+          #   defines: ''
+          # - cuda: '13.5'
+          #   arch: arm64
+          #   defines: '-DCMAKE_TOOLCHAIN_FILE=cmake/arm64-windows-msvc-cuda.cmake'
 
     steps:
       - name: Clone
@@ -1309,8 +1309,8 @@ jobs:
   # note: builds only the ggml-sycl backend - llama-server is injected from the
   #       windows-cpu zip during the release "Merge artifacts" step
   windows-sycl:
+    if: false
     needs: [check-release]
-    if: ${{ needs.check-release.outputs.should_release == 'true' }}
 
     runs-on: windows-2022
 
@@ -1418,8 +1418,8 @@ jobs:
           key: release-windows-2022-x64-sycl
 
   ubuntu-24-sycl:
+    if: false
     needs: [check-release, ui-build]
-    if: ${{ needs.check-release.outputs.should_release == 'true' }}
 
     strategy:
       matrix:
@@ -1520,8 +1520,8 @@ jobs:
           key: release-ubuntu-24.04-sycl-${{ matrix.build }}
 
   ubuntu-24-rocm:
+    if: false
     needs: [check-release, ui-build]
-    if: ${{ needs.check-release.outputs.should_release == 'true' }}
 
     runs-on: ubuntu-24.04
 
@@ -1642,8 +1642,8 @@ jobs:
           key: release-ubuntu-24.04-rocm-${{ matrix.ROCM_VERSION }}-${{ matrix.build }}
 
   ubuntu-26-zdnn:
+    if: false
     needs: [check-release, ui-build]
-    if: ${{ needs.check-release.outputs.should_release == 'true' }}
 
     runs-on: ubuntu-26.04-s390x
 
@@ -1696,8 +1696,8 @@ jobs:
           archive: false
 
   ios-xcode:
+    if: false
     needs: [check-release]
-    if: ${{ needs.check-release.outputs.should_release == 'true' }}
     runs-on: macos-26
 
     steps:
